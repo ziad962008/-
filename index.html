@@ -22,6 +22,9 @@ body.light .subtitle{color:#666}
 #flashlight{position:fixed;width:220px;height:220px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle, rgba(255,255,220,.35) 0%, transparent 65%);transform:translate(-50%,-50%);mix-blend-mode:screen}
 .fly{position:fixed;pointer-events:none;z-index:9999;font-size:26px;animation:flyUp 1s ease-out forwards}
 @keyframes flyUp{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(var(--dx),-140px) scale(1.5) rotate(40deg)}}
+/* 💸 مطر كتب وفلوس */
+.rain-drop{position:fixed;top:-60px;pointer-events:none;z-index:9998;font-size:32px;animation:rainFall linear forwards}
+@keyframes rainFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(360deg);opacity:.7}}
 .cube-wrap{perspective:800px;width:140px;height:140px;margin:15px auto}
 .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:cubeSpin 8s linear infinite}
 @keyframes cubeSpin{from{transform:rotateX(-20deg) rotateY(0deg)}to{transform:rotateX(-20deg) rotateY(360deg)}}
@@ -38,6 +41,12 @@ header{padding:20px;text-align:center}
 .subtitle{font-size:18px;color:#ffe5e5}
 .marquee{background:#FFD700;color:#8b0000;padding:8px;font-weight:900;text-align:center}
 .visitors{background:#111;color:#FFD700;text-align:center;padding:8px;font-weight:900;font-size:16px;position:relative;z-index:1}
+/* 🟢 فاتح ولا قافل */
+.open-status{max-width:1050px;margin:10px auto;background:#fff;color:#111;border-radius:50px;padding:12px;text-align:center;font-weight:900;font-size:19px;position:relative;z-index:1;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+.open-status.open{border:3px solid #25D366}
+.open-status.closed{border:3px solid #ff0000}
+.open-dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:6px;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 .hero{max-width:1050px;margin:20px auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:25px;padding:30px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .hero h1{font-size:32px;line-height:1.4}.hero h1 span{color:#FFD700}
 .hero p{margin-top:10px;color:#eee;font-size:17px}
@@ -104,11 +113,9 @@ footer{text-align:center;padding:20px;color:#ffb3b3;font-size:14px;padding-botto
 .quick-form{background:#fff7d6;border:2px dashed #c81e1e;border-radius:20px;padding:18px;margin:15px 0}
 .quick-form input,.quick-form select{width:100%;padding:12px;border-radius:15px;border:2px solid #ddd;margin-bottom:10px;font-size:15px;text-align:center;font-family:'Cairo'}
 .quick-form button{width:100%;background:#25D366;color:#fff;border:none;padding:13px;border-radius:20px;font-weight:900;font-size:17px;cursor:pointer}
-/* 🌙 رمضان */
 .ramadan-box{background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#FFD700;border-radius:20px;padding:20px;text-align:center;margin:20px auto;max-width:1050px;box-shadow:0 15px 30px rgba(0,0,0,.4);position:relative;z-index:1}
 .ramadan-box .count{font-size:28px;font-weight:900;margin:10px 0;color:#fff}
 .ramadan-box .count span{background:#FFD700;color:#111;padding:5px 12px;border-radius:12px;margin:0 3px;display:inline-block}
-/* 🤖 شات عبدو */
 .chat-float{position:fixed;bottom:95px;left:15px;z-index:1000;width:60px;height:60px;border-radius:50%;background:#c81e1e;border:3px solid #FFD700;font-size:30px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.5)}
 .chat-box{position:fixed;bottom:165px;left:15px;z-index:1000;width:320px;max-width:90vw;background:#fff;color:#111;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.5);display:none;overflow:hidden}
 .chat-head{background:#c81e1e;color:#fff;padding:12px;font-weight:900;text-align:center}
@@ -122,6 +129,7 @@ footer{text-align:center;padding:20px;color:#ffb3b3;font-size:14px;padding-botto
 .chat-quick{display:flex;flex-wrap:wrap;gap:5px;padding:0 10px 10px;background:#f5f5f5}
 .chat-quick button{background:#fff;border:1px solid #c81e1e;color:#c81e1e;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:900;cursor:pointer}
 .name-input{padding:12px 18px;border-radius:25px;border:3px solid #FFD700;font-size:17px;text-align:center;width:280px;max-width:85vw;font-family:'Cairo';font-weight:900;margin-top:15px}
+.rain-btn{background:#fff;color:#c81e1e;border:none;padding:10px 18px;border-radius:25px;font-weight:900;cursor:pointer;margin-top:10px;font-family:'Cairo'}
 </style>
 </head>
 <body>
@@ -155,6 +163,7 @@ footer{text-align:center;padding:20px;color:#ffb3b3;font-size:14px;padding-botto
 <div class="chat-input"><input id="chatInput" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter') sendChat()"><button onclick="sendChat()">ابعت</button></div>
 </div>
 <header><div class="logo">📚 مكتبة النجاح</div><div class="subtitle">قرية أفوه - مركز الواسطى - بني سويف</div><div id="personalHello" style="font-size:22px;font-weight:900;color:#FFD700;margin-top:8px"></div></header>
+<div class="open-status" id="openStatus">جاري معرفة حالة المكتبة...</div>
 <div class="visitors">👁️ النهاردة دخل الموقع <span id="visitorCount">347</span> واحد | 🔥 <span id="onlineCount">18</span> واحد موجود دلوقتي</div>
 <div class="marquee">🔥 أسعار طباعة ممتازة 🔥 طباعة على أجمل وجه 🔥 خصم للطلاب 🔥 بجانب المدرسة الإعدادية في أفوه 🔥</div>
 <div class="ramadan-box">
@@ -163,6 +172,7 @@ footer{text-align:center;padding:20px;color:#ffb3b3;font-size:14px;padding-botto
 <div class="count" id="ramadanCount"><span id="d1">--</span> يوم <span id="h1">--</span> ساعة <span id="m1">--</span> دقيقة <span id="s1">--</span> ثانية</div>
 <div id="eidCount" style="font-size:16px;color:#fff"></div>
 <p style="margin-top:8px">كل سنة وانت طيب يا <span class="userNameSpan">بطل</span> ❤️ - جهز مذكراتك من عند عبدو</p>
+<button class="rain-btn" onclick="startRain()">💸 دوس هنا - مطر كتب وفلوس تاني</button>
 </div>
 <div class="offer-box"><h2>🎁 عرض اليوم - ليك انت يا <span class="userNameSpan">بطل</span></h2><p id="dailyOffer" style="font-size:20px;font-weight:900;margin-top:8px"></p><p style="margin-top:5px">اسأل عبدو على العرض وانت بتطلب 💬</p>
 <div class="cube-wrap"><div class="cube"><div class="f1">🖨️ طباعة</div><div class="f2">📚 كتب</div><div class="f3">❤️ عبدو</div><div class="f4">⭐ النجاح</div><div class="f5">📍 أفوه</div><div class="f6">📸 تصوير</div></div></div>
@@ -251,6 +261,36 @@ function stopMusic(){
   document.getElementById("musicBtn").classList.remove("playing");
 }
 function toggleMusic(){ if(musicOn) stopMusic(); else startMusic(); }
+// 💸 مطر كتب وفلوس
+function startRain(){
+  let emojis = ["📚","📖","📄","💸","💰","🪙","⭐","✨","📕","📗"];
+  for(let i=0;i<35;i++){
+    setTimeout(()=>{
+      let d = document.createElement("div");
+      d.className="rain-drop";
+      d.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+      d.style.left = Math.random()*95 + "vw";
+      d.style.fontSize = (24 + Math.random()*28) + "px";
+      d.style.animationDuration = (1.5 + Math.random()*1.5) + "s";
+      document.body.appendChild(d);
+      setTimeout(()=>d.remove(), 3500);
+    }, i*80);
+  }
+}
+// 🟢 فاتح ولا قافل
+function updateOpenStatus(){
+  let h = new Date().getHours();
+  let el = document.getElementById("openStatus");
+  if(h>=8 && h<23){
+    el.className="open-status open";
+    el.innerHTML = '<span class="open-dot" style="background:#25D366"></span> 🟢 عبدو فاتح دلوقتي - تعالى اطبع على طول - من 8 الصبح لـ 11 بالليل';
+  } else {
+    el.className="open-status closed";
+    let msg = h<8 ? "هنفتح 8 الصبح" : "قفلنا، هنفتح بكرة 8 الصبح";
+    el.innerHTML = '<span class="open-dot" style="background:#ff0000"></span> 🔴 عبدو قافل دلوقتي - ' + msg + ' - ابعت طلبك واتساب وهجهزه لك';
+  }
+}
+updateOpenStatus(); setInterval(updateOpenStatus, 60000);
 function enterSite(){
   let inp = document.getElementById("enterName");
   if(inp && inp.value.trim()){ userName = inp.value.trim(); }
@@ -260,6 +300,7 @@ function enterSite(){
   document.querySelectorAll(".userNameSpan").forEach(e=>e.innerText = userName);
   let qn = document.getElementById("qName"); if(qn) qn.value = userName;
   startMusic();
+  startRain();
   let a = document.getElementById("welcomeAudio");
   if(a){ a.volume = 1; a.currentTime = 0; a.playbackRate = 1.05;
     a.play().catch(()=>{ let u = new SpeechSynthesisUtterance("أَهْلًا بِيكْ يَا "+userName+" فِي مَكْتَبَةِ النَّجَاح، نَوَّرْتُونَا"); u.lang = "ar-EG"; u.rate = 1.05; window.speechSynthesis.speak(u); });
@@ -270,7 +311,6 @@ function sayWelcome(){
  if(saidWelcome) return; saidWelcome = true;
  if('speechSynthesis' in window){ let u = new SpeechSynthesisUtterance("أَهْلًا بِيكْ يَا "+userName+" فِي مَكْتَبَةِ النَّجَاح، نَوَّرْتُونَا"); u.lang = "ar-EG"; u.rate = 1.05; u.pitch = 1; u.volume = 1; window.speechSynthesis.speak(u); }
 }
-// 🤖 شات عبدو
 function toggleChat(){
   let b = document.getElementById("chatBox");
   if(b.style.display==="block"){ b.style.display="none"; } else { openChat(); }
@@ -313,12 +353,10 @@ function getBotReply(q){
   if(q.includes("خصم")||q.includes("عرض")) return "عرض النهاردة يا "+userName+" : اطبع 3 مذكرات وخد الرابعة بنص السعر 🎁 قولي عايز ايه وأنا أحجزه لك";
   return "فهمتك يا "+userName+" 😍 ابعتلي التفاصيل على واتساب 01102357384 وأنا هرد عليك على طول، أو دوس على زرار واتساب تحت";
 }
-// 🌙 عد تنازلي رمضان والعيد
 function updateCountdown(){
   let now = new Date();
   let ramadan = new Date("2027-02-07T00:00:00");
   let eid = new Date("2027-03-09T00:00:00");
-  // لو رمضان خلص، نحسب رمضان اللي بعده
   if(now > eid){ ramadan = new Date("2028-01-27T00:00:00"); eid = new Date("2028-02-26T00:00:00"); }
   let target = now < ramadan ? ramadan : eid;
   let title = now < ramadan ? "باقي على رمضان 🌙" : "باقي على العيد 🎉";
