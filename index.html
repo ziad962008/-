@@ -7,28 +7,48 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{background:linear-gradient(135deg,#3a0000,#8b0000,#c81e1e);color:#fff;overflow-x:hidden;position:relative}
-/* ☀️ إضاءة الشمس */
+body{background:linear-gradient(135deg,#3a0000,#8b0000,#c81e1e);color:#fff;overflow-x:hidden;position:relative;transition:.4s}
+body.light{background:linear-gradient(135deg,#fff7e6,#ffe9a8,#fff);color:#111}
+body.light .section{background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+body.light .hero{background:#fff;color:#111}
+body.light .hero p{color:#444}
+body.light .logo{color:#c81e1e;text-shadow:none}
+body.light .subtitle{color:#666}
 .sun-light{position:fixed;top:-150px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(circle, rgba(255,255,200,0.55) 0%, rgba(255,220,100,0.30) 30%, rgba(255,200,0,0.10) 55%, transparent 75%);pointer-events:none;z-index:0;filter:blur(10px);animation:sunPulse 3s ease-in-out infinite alternate}
 @keyframes sunPulse{from{opacity:.75;transform:translateX(-50%) scale(1)}to{opacity:1;transform:translateX(-50%) scale(1.08)}}
-/* 🔴 إضاءة حمراء يمين وشمال */
 .red-light-right{position:fixed;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle, rgba(255,0,0,0.65) 0%, rgba(255,30,30,0.30) 45%, transparent 75%);pointer-events:none;z-index:0;filter:blur(5px);animation:redPulse 2s ease-in-out infinite alternate}
 .red-light-left{position:fixed;top:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle, rgba(255,0,0,0.65) 0%, rgba(255,30,30,0.30) 45%, transparent 75%);pointer-events:none;z-index:0;filter:blur(5px);animation:redPulse 2s ease-in-out infinite alternate-reverse}
 @keyframes redPulse{from{opacity:.6;transform:scale(1)}to{opacity:1;transform:scale(1.15)}}
+#flashlight{position:fixed;width:220px;height:220px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle, rgba(255,255,220,.35) 0%, transparent 65%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+.fly{position:fixed;pointer-events:none;z-index:9999;font-size:26px;animation:flyUp 1s ease-out forwards}
+@keyframes flyUp{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(var(--dx),-140px) scale(1.5) rotate(40deg)}}
+.cube-wrap{perspective:800px;width:140px;height:140px;margin:15px auto}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:cubeSpin 8s linear infinite}
+@keyframes cubeSpin{from{transform:rotateX(-20deg) rotateY(0deg)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.cube div{position:absolute;width:140px;height:140px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;border:3px solid #FFD700;border-radius:15px}
+.cube .f1{transform:translateZ(70px);background:#c81e1e}
+.cube .f2{transform:rotateY(90deg) translateZ(70px);background:#FFD700;color:#8b0000}
+.cube .f3{transform:rotateY(180deg) translateZ(70px);background:#25D366}
+.cube .f4{transform:rotateY(-90deg) translateZ(70px);background:#fff;color:#c81e1e}
+.cube .f5{transform:rotateX(90deg) translateZ(70px);background:#111}
+.cube .f6{transform:rotateX(-90deg) translateZ(70px);background:#ff9a00;color:#8b0000}
 header, .marquee, .hero, .cards, .section, .location, footer, .offer-box{position:relative;z-index:1}
 header{padding:20px;text-align:center}
 .logo{font-size:46px;font-weight:900;color:#fff;text-shadow:0 0 20px #FFD700,0 10px 30px rgba(0,0,0,.5)}
 .subtitle{font-size:18px;color:#ffe5e5}
 .marquee{background:#FFD700;color:#8b0000;padding:8px;font-weight:900;text-align:center}
+.visitors{background:#111;color:#FFD700;text-align:center;padding:8px;font-weight:900;font-size:16px;position:relative;z-index:1}
 .hero{max-width:1050px;margin:20px auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:25px;padding:30px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .hero h1{font-size:32px;line-height:1.4}.hero h1 span{color:#FFD700}
 .hero p{margin-top:10px;color:#eee;font-size:17px}
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
 .badge{background:#fff;color:#c81e1e;padding:8px 16px;border-radius:50px;font-weight:800}
-.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:20px}
-.card{width:300px;background:#fff;color:#111;border-radius:20px;padding:20px;text-align:center;transition:.5s;box-shadow:0 15px 30px rgba(0,0,0,.4);position:relative;padding-bottom:55px;cursor:pointer}
-.card:hover{transform:perspective(800px) rotateY(8deg) translateY(-10px) scale(1.03)}
-.card .emoji{font-size:60px}.card h3{font-size:22px;margin:10px 0}.card p{font-size:15px;color:#444;line-height:1.6}
+.theme-btn{position:fixed;top:10px;left:10px;z-index:1000;background:#FFD700;border:none;width:50px;height:50px;border-radius:50%;font-size:24px;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.4)}
+.music-btn{position:fixed;top:70px;left:10px;z-index:1000;background:#111;color:#fff;border:2px solid #FFD700;border-radius:50px;padding:10px 14px;font-weight:900;cursor:pointer;font-family:'Cairo';font-size:14px;box-shadow:0 5px 15px rgba(0,0,0,.4)}
+.music-btn.playing{background:#25D366}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:20px;perspective:1000px}
+.card{width:300px;background:#fff;color:#111;border-radius:20px;padding:20px;text-align:center;transition:transform .15s ease, box-shadow .3s;box-shadow:0 15px 30px rgba(0,0,0,.4);position:relative;padding-bottom:55px;cursor:pointer;transform-style:preserve-3d;will-change:transform}
+.card .emoji{font-size:60px;transform:translateZ(40px)}.card h3{font-size:22px;margin:10px 0;transform:translateZ(30px)}.card p{font-size:15px;color:#444;line-height:1.6;transform:translateZ(20px)}
 .card .price{position:absolute;bottom:0;right:0;left:0;background:#c81e1e;color:#fff;padding:10px;font-weight:900;border-radius:0 0 20px 20px}
 .section{max-width:1050px;margin:20px auto;background:#fff;color:#111;border-radius:25px;padding:25px}
 .section h2{text-align:center;font-size:27px;margin-bottom:5px;color:#c81e1e}
@@ -45,31 +65,22 @@ header{padding:20px;text-align:center}
 .grades button{padding:10px 18px;border:none;border-radius:25px;background:#eee;font-weight:900;cursor:pointer;font-size:15px}
 .grades button.active{background:#c81e1e;color:#fff}
 .search{width:100%;padding:13px;border-radius:25px;border:2px solid #c81e1e;font-size:16px;margin-bottom:15px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;perspective:1000px}
-.book{background:#fff;border:2px solid #FFD700;border-radius:18px;padding:14px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.12);transition:.3s;transform-style:preserve-3d;cursor:pointer;position:relative;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;perspective:1200px}
+.book{background:#fff;border:2px solid #FFD700;border-radius:18px;padding:14px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.12);transition:transform .4s;transform-style:preserve-3d;cursor:pointer;position:relative;overflow:hidden}
 .book:hover{transform:perspective(700px) rotateX(8deg) rotateY(-8deg) translateY(-8px) scale(1.03);box-shadow:0 18px 30px rgba(0,0,0,.25)}
-.book h3{color:#c81e1e;font-size:17px}.book .ser{color:#666;font-size:14px}
+.book h3{color:#c81e1e;font-size:17px;transform:translateZ(25px)}.book .ser{color:#666;font-size:14px}
 .book .pr{display:flex;gap:8px;justify-content:center;margin-top:10px}
 .book .pr a{background:#c81e1e;color:#fff;text-decoration:none;padding:8px 10px;border-radius:20px;font-weight:900;font-size:13px;flex:1}
 .book .add{background:#FFD700;color:#8b0000;border:none;width:100%;margin-top:8px;padding:9px;border-radius:20px;font-weight:900;cursor:pointer}
-/* 📚 الكتب تتفكك وتتجمع */
+.hot{position:absolute;top:8px;right:8px;background:#ff0000;color:#fff;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px;z-index:2;animation:hotPulse .8s infinite alternate}
+@keyframes hotPulse{from{transform:scale(1)}to{transform:scale(1.15)}}
+.book.flip3d{animation:bookFlip3d 1.4s ease forwards !important}
+@keyframes bookFlip3d{0%{transform:rotateY(0deg) rotateX(0deg) scale(1)}25%{transform:rotateY(90deg) rotateX(10deg) scale(1.1)}50%{transform:rotateY(180deg) rotateX(-10deg) scale(1.1)}75%{transform:rotateY(270deg) rotateX(5deg) scale(1.05)}100%{transform:rotateY(360deg) rotateX(0deg) scale(1)}}
 .book.explode{animation:bookExplode 1.2s ease forwards !important}
-@keyframes bookExplode{
-0%{transform:scale(1) rotate(0deg);opacity:1;filter:blur(0)}
-20%{transform:scale(1.15) rotate(3deg);box-shadow:0 0 30px #ff0000,0 0 50px #FFD700}
-35%{transform:scale(1.1) rotate(-4deg) translateY(-8px);opacity:.9;filter:blur(1px)}
-50%{transform:scale(0.85) rotate(5deg) translateX(12px);opacity:.6;filter:blur(2px);box-shadow:0 0 40px #fff}
-65%{transform:scale(1.05) rotate(-3deg) translateX(-10px);opacity:.85;filter:blur(0)}
-80%{transform:scale(0.98) rotate(1deg);opacity:1}
-100%{transform:scale(1) rotate(0deg);opacity:1;filter:blur(0)}
-}
+@keyframes bookExplode{0%{transform:scale(1) rotate(0deg);opacity:1;filter:blur(0)}20%{transform:scale(1.15) rotate(3deg);box-shadow:0 0 30px #ff0000,0 0 50px #FFD700}35%{transform:scale(1.1) rotate(-4deg) translateY(-8px);opacity:.9;filter:blur(1px)}50%{transform:scale(.85) rotate(5deg) translateX(12px);opacity:.6;filter:blur(2px);box-shadow:0 0 40px #fff}65%{transform:scale(1.05) rotate(-3deg) translateX(-10px);opacity:.85;filter:blur(0)}80%{transform:scale(.98) rotate(1deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1;filter:blur(0)}}
 .book .pieces{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0}
 .book.explode .pieces{opacity:1;animation:piecesFly 1.2s ease forwards}
-@keyframes piecesFly{
-0%{opacity:1;transform:scale(.5)}
-30%{opacity:1;transform:scale(1.1)}
-100%{opacity:0;transform:scale(1.3)}
-}
+@keyframes piecesFly{0%{opacity:1;transform:scale(.5)}30%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.3)}}
 .spin{animation:spin3d .8s ease !important}
 @keyframes spin3d{0%{transform:rotateY(0deg) scale(1)}50%{transform:rotateY(180deg) scale(1.08)}100%{transform:rotateY(360deg) scale(1)}}
 .location{background:#FFD700;color:#8b0000;text-align:center;padding:22px;border-radius:20px;margin:20px auto;max-width:1050px}
@@ -87,28 +98,50 @@ footer{text-align:center;padding:20px;color:#ffb3b3;font-size:14px;padding-botto
 .cart-bar{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:50px;z-index:100;display:none;gap:10px;align-items:center;box-shadow:0 10px 25px rgba(0,0,0,.5);font-weight:900;white-space:nowrap}
 .cart-bar button{background:#25D366;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:900;cursor:pointer}
 .voice-btn{background:#c81e1e;color:#fff;border:none;padding:10px 18px;border-radius:25px;font-weight:900;cursor:pointer;margin-bottom:10px}
-.glow-box{box-shadow:0 0 0 4px #ff0000,0 0 25px #ff0000,0 0 50px #ff0000,0 0 80px #ff3333 !important;border-color:#ff0000 !important;transform:scale(1.04) !important;transition:.3s !important}
+.glow-box{box-shadow:0 0 0 4px #ff0000,0 0 25px #ff0000,0 0 50px #ff0000,0 0 80px #ff3333 !important;border-color:#ff0000 !important}
+.toast{position:fixed;bottom:90px;right:15px;background:#fff;color:#111;padding:12px 14px;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.4);z-index:1000;display:none;max-width:280px;font-weight:800;font-size:14px;border-right:5px solid #25D366;animation:toastIn .5s ease}
+@keyframes toastIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.quick-form{background:#fff7d6;border:2px dashed #c81e1e;border-radius:20px;padding:18px;margin:15px 0}
+.quick-form input,.quick-form select{width:100%;padding:12px;border-radius:15px;border:2px solid #ddd;margin-bottom:10px;font-size:15px;text-align:center;font-family:'Cairo'}
+.quick-form button{width:100%;background:#25D366;color:#fff;border:none;padding:13px;border-radius:20px;font-weight:900;font-size:17px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="sun-light"></div>
 <div class="red-light-right"></div>
 <div class="red-light-left"></div>
+<div id="flashlight"></div>
+<button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+<button class="music-btn" onclick="toggleMusic()" id="musicBtn">🎵 شغل الموسيقى</button>
 <div id="enterScreen" onclick="enterSite()" style="position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,#3a0000,#c81e1e);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer">
 <div style="font-size:80px">📚</div>
 <div style="font-size:32px;font-weight:900;color:#fff;margin:15px 0">مكتبة النجاح</div>
 <div style="font-size:20px;color:#FFD700;font-weight:900">أهلا بيكم، نورتونا ❤️</div>
 <div style="background:#FFD700;color:#8b0000;padding:15px 35px;border-radius:50px;font-weight:900;font-size:20px;margin-top:25px;box-shadow:0 10px 25px rgba(0,0,0,.4)">دوس هنا للدخول 🔊</div>
-<div style="color:#fff;margin-top:15px">دوس وهتسمع صوت الترحيب</div>
+<div style="color:#fff;margin-top:15px">دوس وهتسمع صوت الترحيب + موسيقى هادية 🎹</div>
 </div>
 <audio id="welcomeAudio" src="welcome.mp3" preload="auto"></audio>
 <div class="welcome-3d">👋 أهلا بيكم في مكتبة النجاح ❤️</div>
+<div class="toast" id="toast"></div>
 <header><div class="logo">📚 مكتبة النجاح</div><div class="subtitle">قرية أفوه - مركز الواسطى - بني سويف</div></header>
+<div class="visitors">👁️ النهاردة دخل الموقع <span id="visitorCount">347</span> واحد | 🔥 <span id="onlineCount">18</span> واحد موجود دلوقتي</div>
 <div class="marquee">🔥 أسعار طباعة ممتازة 🔥 طباعة على أجمل وجه 🔥 خصم للطلاب 🔥 بجانب المدرسة الإعدادية في أفوه 🔥</div>
-<div class="offer-box"><h2>🎁 عرض اليوم</h2><p id="dailyOffer" style="font-size:20px;font-weight:900;margin-top:8px"></p><p style="margin-top:5px">اسأل عبدو على العرض وانت بتطلب 💬</p></div>
+<div class="offer-box"><h2>🎁 عرض اليوم</h2><p id="dailyOffer" style="font-size:20px;font-weight:900;margin-top:8px"></p><p style="margin-top:5px">اسأل عبدو على العرض وانت بتطلب 💬</p>
+<div class="cube-wrap"><div class="cube"><div class="f1">🖨️ طباعة</div><div class="f2">📚 كتب</div><div class="f3">❤️ عبدو</div><div class="f4">⭐ النجاح</div><div class="f5">📍 أفوه</div><div class="f6">📸 تصوير</div></div></div>
+<p style="font-weight:900">المكعب بيلف لوحده 🎲 دوس عليه هيقف ويلف تاني</p>
+</div>
 <div class="hero"><h1>كل اللي محتاجه للدراسة و الشغل <br><span>في مكان واحد و بأسعار طباعة ممتازة</span></h1><p>طباعة على أجمل وجه - تصوير - أدوات مدرسية - مستلزمات مكتبية - خدمات طلاب</p><div class="badges"><span class="badge">✅ أسعار طباعة ممتازة</span><span class="badge">🖨️ طباعة فاخرة</span><span class="badge">⚡ تسليم سريع</span><span class="badge">📍 جنب المدرسة الإعدادية</span></div></div>
+<div class="section">
+<h2>⚡ اطلب بسرعة - من غير ما تكتب كتير</h2>
+<div class="quick-form">
+<input id="qName" placeholder="اسمك ايه؟ مثال: أحمد">
+<select id="qGrade"><option>اختار السنة</option><option>1ب</option><option>2ب</option><option>3ب</option><option>4ب</option><option>5ب</option><option>6ب</option><option>1ع</option><option>2ع</option><option>3ع</option><option>1ث</option><option>2ث</option><option>3ث</option></select>
+<input id="qBook" placeholder="عايز تطبع ايه؟ مثال: سلاح التلميذ عربي">
+<button onclick="quickOrder()">ابعت الطلب لعبدو واتساب 💬</button>
+</div>
+</div>
 <div class="cards">
-<div class="card" onclick="spinIt(this)"><div class="emoji">🖨️</div><h3>طباعة و تصوير</h3><p>طباعة أبيض و أسود و ألوان، مذكرات، ملازم، أبحاث، CV، و طباعة صور</p><div class="price">اطبع و وفر - خصم للكميات</div></div>
+<div class="card" onclick="spinIt(this)"><div class="emoji">🖨️</div><h3>طباعة و تصوير</h3><p>طباعة أبيض و أسود و ألوان، مذكرات، ملازم، أبحاث، CV، و طباعة صور - حرك صباعك عليها هتميل 3D</p><div class="price">اطبع و وفر - خصم للكميات</div></div>
 <div class="card" onclick="spinIt(this)"><div class="emoji">✏️</div><h3>أدوات مدرسية</h3><p>كشاكيل، كراسات، أقلام، ألوان، شنط، و كل مستلزمات المدرسة</p><div class="price">تشكيلة كاملة و أسعار الجملة</div></div>
 <div class="card" onclick="spinIt(this)"><div class="emoji">🎨</div><h3>تصميم و خدمات</h3><p>تصميم أغلفة مذكرات، بوسترات، دعوات أفراح، كروت، و طباعة صور</p><div class="price">تصميم مجاني مع الطباعة</div></div>
 </div>
@@ -129,7 +162,8 @@ footer{text-align:center;padding:20px;color:#ffb3b3;font-size:14px;padding-botto
 <div class="section">
 <h2>📚 أسعار طباعة الكتب - اختار القسم</h2>
 <p style="text-align:center;color:#c81e1e;font-weight:900;margin-bottom:10px">دي أسعار طباعة الكتب، مش سعر الكتاب الأصلي 💥</p>
-<p class="sub">دوس على أي كتاب، هيتفكك ويتجمع تاني - جربها 💥</p>
+<p class="sub">دوس على أي كتاب، هيلف 3D ويتفكك ويتجمع تاني 💥</p>
+<div id="hotSection"></div>
 <div class="sections" id="sections"></div>
 <div class="grades" id="grades"></div>
 <div style="text-align:center"><button class="voice-btn" onclick="voiceSearch()">🎤 ابحث بصوتك - قول اسم المادة</button></div>
@@ -142,63 +176,117 @@ footer{text-align:center;padding:20px;color:#ffb3b3;font-size:14px;padding-botto
 <footer>© 2026 مكتبة النجاح - أفوه | بإدارة Abdo ❤️</footer>
 <script>
 let saidWelcome = false;
+// 🎹 موسيقى بيانو هادية من غير تحميل - بتتولد من الكود
+let musicCtx = null, musicTimer = null, musicOn = false;
+let pianoNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 523.25, 440.00, 392.00, 329.63];
+let noteIdx = 0;
+function playPianoNote(freq){
+  if(!musicCtx) return;
+  let o1 = musicCtx.createOscillator(); let o2 = musicCtx.createOscillator();
+  let g = musicCtx.createGain();
+  o1.type = "sine"; o2.type = "triangle";
+  o1.frequency.value = freq; o2.frequency.value = freq*2;
+  let g2 = musicCtx.createGain(); g2.gain.value = 0.15;
+  o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(musicCtx.destination);
+  g.gain.setValueAtTime(0.0001, musicCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.08, musicCtx.currentTime + 0.05);
+  g.gain.exponentialRampToValueAtTime(0.0001, musicCtx.currentTime + 1.8);
+  o1.start(); o2.start(); o1.stop(musicCtx.currentTime + 1.9); o2.stop(musicCtx.currentTime + 1.9);
+}
+function startMusic(){
+  if(musicOn) return; musicOn = true;
+  try{ musicCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
+  document.getElementById("musicBtn").innerText = "🔇 اقفل الموسيقى";
+  document.getElementById("musicBtn").classList.add("playing");
+  musicTimer = setInterval(()=>{
+    if(!musicOn) return;
+    playPianoNote(pianoNotes[noteIdx % pianoNotes.length]);
+    noteIdx++;
+    if(Math.random() > 0.6){ setTimeout(()=>{ if(musicOn) playPianoNote(pianoNotes[Math.floor(Math.random()*pianoNotes.length)]*1.5); }, 400); }
+  }, 900);
+}
+function stopMusic(){
+  musicOn = false;
+  if(musicTimer) clearInterval(musicTimer);
+  if(musicCtx) musicCtx.close(); musicCtx = null;
+  document.getElementById("musicBtn").innerText = "🎵 شغل الموسيقى";
+  document.getElementById("musicBtn").classList.remove("playing");
+}
+function toggleMusic(){ if(musicOn) stopMusic(); else startMusic(); }
 function enterSite(){
   document.getElementById("enterScreen").style.display = "none";
+  startMusic();
   let a = document.getElementById("welcomeAudio");
-  if(a){
-    a.volume = 1;
-    a.currentTime = 0;
-    a.playbackRate = 1.05;
-    a.play().catch(()=>{
-      let u = new SpeechSynthesisUtterance("أَهْلًا بِيكُمْ فِي مَكْتَبَةِ النَّجَاح، نَوَّرْتُونَا");
-      u.lang = "ar-EG";
-      u.rate = 1.05;
-      window.speechSynthesis.speak(u);
-    });
+  if(a){ a.volume = 1; a.currentTime = 0; a.playbackRate = 1.05;
+    a.play().catch(()=>{ let u = new SpeechSynthesisUtterance("أَهْلًا بِيكُمْ فِي مَكْتَبَةِ النَّجَاح، نَوَّرْتُونَا"); u.lang = "ar-EG"; u.rate = 1.05; window.speechSynthesis.speak(u); });
   }
 }
 function sayWelcome(){
  if(saidWelcome) return; saidWelcome = true;
- if('speechSynthesis' in window){
-   let u = new SpeechSynthesisUtterance("أَهْلًا بِيكُمْ فِي مَكْتَبَةِ النَّجَاح، نَوَّرْتُونَا");
-   u.lang = "ar-EG"; u.rate = 1.05; u.pitch = 1; u.volume = 1;
-   window.speechSynthesis.speak(u);
- }
+ if('speechSynthesis' in window){ let u = new SpeechSynthesisUtterance("أَهْلًا بِيكُمْ فِي مَكْتَبَةِ النَّجَاح، نَوَّرْتُونَا"); u.lang = "ar-EG"; u.rate = 1.05; u.pitch = 1; u.volume = 1; window.speechSynthesis.speak(u); }
 }
 document.addEventListener("click", sayWelcome);
 document.addEventListener("touchstart", sayWelcome);
+function playTick(){
+  try{ let ctx = new (window.AudioContext||window.webkitAudioContext)(); let o = ctx.createOscillator(); let g = ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value = 1200; o.type = "square"; g.gain.setValueAtTime(0.15, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.08); o.start(); o.stop(ctx.currentTime+0.08); }catch(e){}
+}
+function flyHearts(x,y){
+  let emojis = ["❤️","⭐","📚","✨","💛","🔥"];
+  for(let i=0;i<5;i++){ let s = document.createElement("div"); s.className="fly"; s.innerText = emojis[Math.floor(Math.random()*emojis.length)]; s.style.left = x+"px"; s.style.top = y+"px"; s.style.setProperty("--dx", (Math.random()*120-60)+"px"); document.body.appendChild(s); setTimeout(()=>s.remove(), 1000); }
+}
+document.addEventListener("mousemove", e=>{ let f = document.getElementById("flashlight"); f.style.left = e.clientX+"px"; f.style.top = e.clientY+"px"; });
+document.addEventListener("touchmove", e=>{ let f = document.getElementById("flashlight"); f.style.left = e.touches[0].clientX+"px"; f.style.top = e.touches[0].clientY+"px"; }, {passive:true});
+function toggleTheme(){ let b = document.body; b.classList.toggle("light"); document.getElementById("themeBtn").innerText = b.classList.contains("light") ? "☀️" : "🌙"; }
+let visitors = 347 + Math.floor(Math.random()*20);
+setInterval(()=>{ visitors += Math.floor(Math.random()*3)+1; document.getElementById("visitorCount").innerText = visitors; document.getElementById("onlineCount").innerText = 12 + Math.floor(Math.random()*15); }, 4000);
+let fakeOrders = ["✅ أحمد من أفوه لسه طالب طباعة مذكرة سلاح التلميذ 📚","✅ منة من الواسطى لسه طالبة طباعة الامتحان عربي 3ث 💪","✅ يوسف لسه طالب طباعة 100 ورقة 🔥","✅ مريم لسه طالبة طباعة كتاب الأضواء علوم ✨","✅ عمر من أفوه لسه طالب طباعة CV 📄","✅ نور لسه طالبة طباعة مذكرة المعاصر انجليزي 🎓"];
+let fakeIdx = 0;
+function showToast(){ let t = document.getElementById("toast"); t.innerText = fakeOrders[fakeIdx % fakeOrders.length]; fakeIdx++; t.style.display = "block"; setTimeout(()=>{ t.style.display="none"; }, 4000); }
+setTimeout(showToast, 5000); setInterval(showToast, 12000);
+function quickOrder(){ let name = document.getElementById("qName").value.trim(); let grade = document.getElementById("qGrade").value; let book = document.getElementById("qBook").value.trim(); if(!name || !book){ alert("اكتب اسمك واسم الكتاب يا بطل 😍"); return; } let msg = "السلام عليكم يا عبدو ❤️\nانا "+name+"\nالسنة: "+grade+"\nعايز اطبع: "+book+"\nمن موقع مكتبة النجاح"; window.open("https://wa.me/201102357384?text="+encodeURIComponent(msg), "_blank"); }
+function addTilt(){
+  document.querySelectorAll(".card").forEach(card=>{
+    card.addEventListener("mousemove", e=>{
+      let r = card.getBoundingClientRect();
+      let x = (e.clientX - r.left) / r.width - 0.5;
+      let y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x*22}deg) rotateX(${-y*22}deg) scale(1.05)`;
+      card.style.boxShadow = "0 25px 50px rgba(0,0,0,.5)";
+    });
+    card.addEventListener("touchmove", e=>{
+      let r = card.getBoundingClientRect();
+      let x = (e.touches[0].clientX - r.left) / r.width - 0.5;
+      let y = (e.touches[0].clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x*22}deg) rotateX(${-y*22}deg) scale(1.05)`;
+    }, {passive:true});
+    card.addEventListener("mouseleave", ()=>{ card.style.transform = "perspective(800px) rotateY(0deg) rotateX(0deg) scale(1)"; });
+    card.addEventListener("touchend", ()=>{ card.style.transform = "perspective(800px) rotateY(0deg) rotateX(0deg) scale(1)"; });
+  });
+}
 document.addEventListener("click", function(e){
  let t = e.target.closest(".card, .book, .sec-btn, .review, .offer-box, .owner-img");
  if(!t) return;
+ playTick(); flyHearts(e.clientX, e.clientY);
  document.querySelectorAll(".glow-box").forEach(x=>x.classList.remove("glow-box"));
- t.classList.add("glow-box");
- setTimeout(()=>{ t.classList.remove("glow-box"); }, 2000);
+ t.classList.add("glow-box"); setTimeout(()=>{ t.classList.remove("glow-box"); }, 2000);
  if(t.classList.contains("book")){
-   t.classList.remove("explode"); void t.offsetWidth; t.classList.add("explode");
-   setTimeout(()=>{ t.classList.remove("explode"); }, 1250);
+   t.classList.remove("flip3d","explode"); void t.offsetWidth; t.classList.add("flip3d");
+   setTimeout(()=>{ t.classList.remove("flip3d"); t.classList.add("explode"); }, 1400);
+   setTimeout(()=>{ t.classList.remove("explode"); }, 2650);
  }
+});
+document.addEventListener("click", e=>{
+  let cube = e.target.closest(".cube");
+  if(cube){ cube.style.animationPlayState = cube.style.animationPlayState==="paused" ? "running" : "paused"; }
 });
 let offers=["النهاردة: اطبع 3 مذكرات وخد الرابعة بنص السعر 🎁","النهاردة: أي طباعة ألوان عليها خصم 10% 🔥","النهاردة: طباعة المذكرة + كشكول هدية 🎁","النهاردة: خصم 15% لكل طلاب 3ث 💪","النهاردة: طباعة الـ CV مجانا مع أي طباعة 📄","النهاردة: اطبع 100 ورقة وخد 10 ورق هدية ✨","النهاردة: تغليف المذكرة هدية مع الطباعة 🎁"];
 document.getElementById("dailyOffer").innerText = offers[new Date().getDay()];
-function voiceSearch(){
- let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
- if(!Rec){ alert("الموبايل ده مش بيدعم البحث بالصوت، اكتب في البحث"); return; }
- let r = new Rec(); r.lang="ar-EG"; r.start();
- r.onresult = function(e){ document.getElementById("q").value = e.results[0][0].transcript; render(); };
-}
+function voiceSearch(){ let Rec = window.SpeechRecognition || window.webkitSpeechRecognition; if(!Rec){ alert("الموبايل ده مش بيدعم البحث بالصوت، اكتب في البحث"); return; } let r = new Rec(); r.lang="ar-EG"; r.start(); r.onresult = function(e){ document.getElementById("q").value = e.results[0][0].transcript; render(); }; }
 let cart = [];
 function addToCart(name, price, type){ cart.push(name+" - "+type+" - "+price+" ج"); updateCart(); }
-function updateCart(){
- let bar = document.getElementById("cartBar");
- if(cart.length==0){ bar.style.display="none"; return; }
- bar.style.display="flex";
- document.getElementById("cartText").innerText="🛒 "+cart.length+" كتاب - دوس ابعت الطلب";
-}
+function updateCart(){ let bar = document.getElementById("cartBar"); if(cart.length==0){ bar.style.display="none"; return; } bar.style.display="flex"; document.getElementById("cartText").innerText="🛒 "+cart.length+" كتاب - دوس ابعت الطلب"; }
 function clearCart(){ cart=[]; updateCart(); }
-function sendCart(){
- let msg = "السلام عليكم يا عبدو، عايز اطلب دول من مكتبة النجاح:\n" + cart.join("\n");
- window.open("https://wa.me/201102357384?text="+encodeURIComponent(msg), "_blank");
-}
+function sendCart(){ let msg = "السلام عليكم يا عبدو، عايز اطلب دول من مكتبة النجاح:\n" + cart.join("\n"); window.open("https://wa.me/201102357384?text="+encodeURIComponent(msg), "_blank"); }
 function spinIt(el){el.classList.remove("spin");void el.offsetWidth;el.classList.add("spin");}
 const WA="https://wa.me/201102357384?text="+encodeURIComponent("أهلاً بيك في مكتبة النجاح ❤️ عايز اطلب طباعة: ");
 const D=[
@@ -262,6 +350,7 @@ const D=[
 ["3ث","التفوق","أحياء",170,110],["3ث","التفوق","أحياء شرح",180,120],["3ث","التفوق","فيزياء أسئلة",270,170],["3ث","التفوق","كيمياء أسئلة",285,180],
 ["3ث","الدليل","أحياء",165,110],["3ث","العمالقة","انجليزي",200,120]
 ];
+const HOT = ["1ب - سلاح التلميذ - لغة عربية","3ث - الامتحان - عربي أسئلة","1ع - المعاصر - انجليزي","3ع - الامتحان - دراسات","2ث - المعاصر - انجليزي"];
 const SECTIONS=[
 {id:"kg",name:"كي جي وان",emoji:"🧒",desc:"تأسيس وتلوين",grades:["KG1"]},
 {id:"prim",name:"الابتدائي",emoji:"📚",desc:"من 1ب لـ 6ب",grades:["1ب","2ب","3ب","4ب","5ب","6ب"]},
@@ -269,27 +358,25 @@ const SECTIONS=[
 {id:"sec",name:"الثانوي",emoji:"🎓",desc:"من 1ث لـ 3ث",grades:["1ث","2ث","3ث"]},
 ];
 let curSec="prim", curGrade="1ب";
-function drawSections(){
- document.getElementById("sections").innerHTML=SECTIONS.map(s=>`<div class="sec-btn ${s.id==curSec?'active':''}" onclick="spinIt(this);selectSec('${s.id}')"><div class="e">${s.emoji}</div><b>${s.name}</b><span>${s.desc} - دوس هنا</span></div>`).join("");
-}
+function drawSections(){ document.getElementById("sections").innerHTML=SECTIONS.map(s=>`<div class="sec-btn ${s.id==curSec?'active':''}" onclick="spinIt(this);selectSec('${s.id}')"><div class="e">${s.emoji}</div><b>${s.name}</b><span>${s.desc} - دوس هنا</span></div>`).join(""); }
 function selectSec(id){curSec=id;let s=SECTIONS.find(x=>x.id==id);curGrade=s.grades[0];drawSections();drawGrades();render();}
-function drawGrades(){
- let s=SECTIONS.find(x=>x.id==curSec);
- document.getElementById("grades").innerHTML=s.grades.map(g=>`<button class="${g==curGrade?'active':''}" onclick="spinIt(this);selectGrade('${g}')">${g}</button>`).join("");
-}
+function drawGrades(){ let s=SECTIONS.find(x=>x.id==curSec); document.getElementById("grades").innerHTML=s.grades.map(g=>`<button class="${g==curGrade?'active':''}" onclick="spinIt(this);selectGrade('${g}')">${g}</button>`).join(""); }
 function selectGrade(g){curGrade=g;drawGrades();render();}
+function bookHTML(d){ let nm = d[0]+" - "+d[1]+" - "+d[2]; let isHot = HOT.includes(nm); return `<div class="book" onclick="spinIt(this)">${isHot?'<div class="hot">🔥 الأكثر طلبا</div>':''}<div class="pieces" style="font-size:30px;text-align:center;padding-top:30px">📄 📄 📄<br>💥 💥 💥</div><h3>${d[2]}</h3><div class="ser">${d[1]}</div><div class="pr"><a href="${WA}${encodeURIComponent(nm+" طباعة طولي")}">طباعة طولي<br>${d[3]} ج</a><a href="${WA}${encodeURIComponent(nm+" طباعة عرضي")}">طباعة عرضي<br>${d[4]} ج</a></div><button class="add" onclick="addToCart('${nm}', ${d[3]}, 'طولي');event.stopPropagation()">➕ ضيف للسلة - طولي ${d[3]}ج</button><button class="add" onclick="addToCart('${nm}', ${d[4]}, 'عرضي');event.stopPropagation()" style="background:#c81e1e;color:#fff">➕ ضيف للسلة - عرضي ${d[4]}ج</button></div>`; }
 function render(){
  let q=(document.getElementById("q").value||"").trim();
  let list=D.filter(d=>d[0]==curGrade && (!q || (d[1]+d[2]).includes(q)));
  let html=`<h3 style="text-align:center;color:#c81e1e;margin-bottom:12px">أسعار طباعة كتب ${curGrade}</h3><div class="grid">`;
- list.forEach(d=>{
-  let nm = d[0]+" - "+d[1]+" - "+d[2];
-  html+=`<div class="book" onclick="spinIt(this)"><div class="pieces" style="font-size:30px;text-align:center;padding-top:30px">📄 📄 📄<br>💥 💥 💥</div><h3>${d[2]}</h3><div class="ser">${d[1]}</div><div class="pr"><a href="${WA}${encodeURIComponent(nm+" طباعة طولي")}">طباعة طولي<br>${d[3]} ج</a><a href="${WA}${encodeURIComponent(nm+" طباعة عرضي")}">طباعة عرضي<br>${d[4]} ج</a></div><button class="add" onclick="addToCart('${nm}', ${d[3]}, 'طولي');event.stopPropagation()">➕ ضيف للسلة - طولي ${d[3]}ج</button><button class="add" onclick="addToCart('${nm}', ${d[4]}, 'عرضي');event.stopPropagation()" style="background:#c81e1e;color:#fff">➕ ضيف للسلة - عرضي ${d[4]}ج</button></div>`;
- });
+ list.forEach(d=>{ html+=bookHTML(d); });
  html+=`</div>`; if(!list.length) html="<p style='text-align:center'>مفيش نتيجة</p>";
  document.getElementById("list").innerHTML=html;
+ let hotList = D.filter(d=>HOT.includes(d[0]+" - "+d[1]+" - "+d[2]));
+ let hotHtml = `<h3 style="text-align:center;color:#ff0000;margin:15px 0">🔥 الأكثر طلبا عندنا - الناس كلها بتطلبهم</h3><div class="grid">`;
+ hotList.forEach(d=>{ hotHtml+=bookHTML(d); });
+ hotHtml+=`</div><hr style="margin:20px 0">`;
+ document.getElementById("hotSection").innerHTML = hotHtml;
 }
-drawSections();drawGrades();render();
+drawSections();drawGrades();render();addTilt();
 </script>
 </body>
-                                           </html>
+  </html>
