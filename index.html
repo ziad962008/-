@@ -104,6 +104,24 @@ footer{text-align:center;padding:20px;color:#ffb3b3;font-size:14px;padding-botto
 .quick-form{background:#fff7d6;border:2px dashed #c81e1e;border-radius:20px;padding:18px;margin:15px 0}
 .quick-form input,.quick-form select{width:100%;padding:12px;border-radius:15px;border:2px solid #ddd;margin-bottom:10px;font-size:15px;text-align:center;font-family:'Cairo'}
 .quick-form button{width:100%;background:#25D366;color:#fff;border:none;padding:13px;border-radius:20px;font-weight:900;font-size:17px;cursor:pointer}
+/* 🌙 رمضان */
+.ramadan-box{background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#FFD700;border-radius:20px;padding:20px;text-align:center;margin:20px auto;max-width:1050px;box-shadow:0 15px 30px rgba(0,0,0,.4);position:relative;z-index:1}
+.ramadan-box .count{font-size:28px;font-weight:900;margin:10px 0;color:#fff}
+.ramadan-box .count span{background:#FFD700;color:#111;padding:5px 12px;border-radius:12px;margin:0 3px;display:inline-block}
+/* 🤖 شات عبدو */
+.chat-float{position:fixed;bottom:95px;left:15px;z-index:1000;width:60px;height:60px;border-radius:50%;background:#c81e1e;border:3px solid #FFD700;font-size:30px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.chat-box{position:fixed;bottom:165px;left:15px;z-index:1000;width:320px;max-width:90vw;background:#fff;color:#111;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.5);display:none;overflow:hidden}
+.chat-head{background:#c81e1e;color:#fff;padding:12px;font-weight:900;text-align:center}
+.chat-msgs{height:260px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.msg{padding:9px 12px;border-radius:15px;max-width:85%;font-size:14px;font-weight:700;line-height:1.5}
+.msg.bot{background:#ffe9a8;align-self:flex-start}
+.msg.user{background:#c81e1e;color:#fff;align-self:flex-end}
+.chat-input{display:flex;gap:5px;padding:10px;background:#f5f5f5}
+.chat-input input{flex:1;padding:10px;border-radius:20px;border:2px solid #ddd;font-family:'Cairo';text-align:center}
+.chat-input button{background:#25D366;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:900;cursor:pointer}
+.chat-quick{display:flex;flex-wrap:wrap;gap:5px;padding:0 10px 10px;background:#f5f5f5}
+.chat-quick button{background:#fff;border:1px solid #c81e1e;color:#c81e1e;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:900;cursor:pointer}
+.name-input{padding:12px 18px;border-radius:25px;border:3px solid #FFD700;font-size:17px;text-align:center;width:280px;max-width:85vw;font-family:'Cairo';font-weight:900;margin-top:15px}
 </style>
 </head>
 <body>
@@ -117,22 +135,42 @@ footer{text-align:center;padding:20px;color:#ffb3b3;font-size:14px;padding-botto
 <div style="font-size:80px">📚</div>
 <div style="font-size:32px;font-weight:900;color:#fff;margin:15px 0">مكتبة النجاح</div>
 <div style="font-size:20px;color:#FFD700;font-weight:900">أهلا بيكم، نورتونا ❤️</div>
-<div style="background:#FFD700;color:#8b0000;padding:15px 35px;border-radius:50px;font-weight:900;font-size:20px;margin-top:25px;box-shadow:0 10px 25px rgba(0,0,0,.4)">دوس هنا للدخول 🔊</div>
-<div style="color:#fff;margin-top:15px">دوس وهتسمع صوت الترحيب + موسيقى هادية 🎹</div>
+<input class="name-input" id="enterName" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter') enterSite()" placeholder="اكتب اسمك هنا يا بطل 😍 مثال: أحمد">
+<div style="background:#FFD700;color:#8b0000;padding:15px 35px;border-radius:50px;font-weight:900;font-size:20px;margin-top:20px;box-shadow:0 10px 25px rgba(0,0,0,.4)">دوس هنا للدخول 🔊</div>
+<div style="color:#fff;margin-top:15px">اكتب اسمك الأول، والموقع كله هيناديك باسمك</div>
 </div>
 <audio id="welcomeAudio" src="welcome.mp3" preload="auto"></audio>
-<div class="welcome-3d">👋 أهلا بيكم في مكتبة النجاح ❤️</div>
+<div class="welcome-3d" id="welcome3d">👋 أهلا بيكم في مكتبة النجاح ❤️</div>
 <div class="toast" id="toast"></div>
-<header><div class="logo">📚 مكتبة النجاح</div><div class="subtitle">قرية أفوه - مركز الواسطى - بني سويف</div></header>
+<button class="chat-float" onclick="toggleChat()">💬</button>
+<div class="chat-box" id="chatBox">
+<div class="chat-head">🤖 اسأل عبدو - بيرد عليك على طول</div>
+<div class="chat-msgs" id="chatMsgs"></div>
+<div class="chat-quick">
+<button onclick="askChat('بكام طباعة كتاب عربي 3ث؟')">بكام عربي 3ث؟</button>
+<button onclick="askChat('المكتبة فاتحة؟')">فاتحين؟</button>
+<button onclick="askChat('فين العنوان؟')">العنوان؟</button>
+<button onclick="askChat('عايز اطبع')">عايز اطبع</button>
+</div>
+<div class="chat-input"><input id="chatInput" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter') sendChat()"><button onclick="sendChat()">ابعت</button></div>
+</div>
+<header><div class="logo">📚 مكتبة النجاح</div><div class="subtitle">قرية أفوه - مركز الواسطى - بني سويف</div><div id="personalHello" style="font-size:22px;font-weight:900;color:#FFD700;margin-top:8px"></div></header>
 <div class="visitors">👁️ النهاردة دخل الموقع <span id="visitorCount">347</span> واحد | 🔥 <span id="onlineCount">18</span> واحد موجود دلوقتي</div>
 <div class="marquee">🔥 أسعار طباعة ممتازة 🔥 طباعة على أجمل وجه 🔥 خصم للطلاب 🔥 بجانب المدرسة الإعدادية في أفوه 🔥</div>
-<div class="offer-box"><h2>🎁 عرض اليوم</h2><p id="dailyOffer" style="font-size:20px;font-weight:900;margin-top:8px"></p><p style="margin-top:5px">اسأل عبدو على العرض وانت بتطلب 💬</p>
+<div class="ramadan-box">
+<div style="font-size:35px">🌙 رمضان كريم</div>
+<div id="ramadanTitle" style="font-size:20px;font-weight:900;margin-top:5px">باقي على رمضان</div>
+<div class="count" id="ramadanCount"><span id="d1">--</span> يوم <span id="h1">--</span> ساعة <span id="m1">--</span> دقيقة <span id="s1">--</span> ثانية</div>
+<div id="eidCount" style="font-size:16px;color:#fff"></div>
+<p style="margin-top:8px">كل سنة وانت طيب يا <span class="userNameSpan">بطل</span> ❤️ - جهز مذكراتك من عند عبدو</p>
+</div>
+<div class="offer-box"><h2>🎁 عرض اليوم - ليك انت يا <span class="userNameSpan">بطل</span></h2><p id="dailyOffer" style="font-size:20px;font-weight:900;margin-top:8px"></p><p style="margin-top:5px">اسأل عبدو على العرض وانت بتطلب 💬</p>
 <div class="cube-wrap"><div class="cube"><div class="f1">🖨️ طباعة</div><div class="f2">📚 كتب</div><div class="f3">❤️ عبدو</div><div class="f4">⭐ النجاح</div><div class="f5">📍 أفوه</div><div class="f6">📸 تصوير</div></div></div>
 <p style="font-weight:900">المكعب بيلف لوحده 🎲 دوس عليه هيقف ويلف تاني</p>
 </div>
 <div class="hero"><h1>كل اللي محتاجه للدراسة و الشغل <br><span>في مكان واحد و بأسعار طباعة ممتازة</span></h1><p>طباعة على أجمل وجه - تصوير - أدوات مدرسية - مستلزمات مكتبية - خدمات طلاب</p><div class="badges"><span class="badge">✅ أسعار طباعة ممتازة</span><span class="badge">🖨️ طباعة فاخرة</span><span class="badge">⚡ تسليم سريع</span><span class="badge">📍 جنب المدرسة الإعدادية</span></div></div>
 <div class="section">
-<h2>⚡ اطلب بسرعة - من غير ما تكتب كتير</h2>
+<h2>⚡ اطلب بسرعة - <span class="userNameSpan">بطل</span> اطلب في ثانية</h2>
 <div class="quick-form">
 <input id="qName" placeholder="اسمك ايه؟ مثال: أحمد">
 <select id="qGrade"><option>اختار السنة</option><option>1ب</option><option>2ب</option><option>3ب</option><option>4ب</option><option>5ب</option><option>6ب</option><option>1ع</option><option>2ع</option><option>3ع</option><option>1ث</option><option>2ث</option><option>3ث</option></select>
@@ -175,8 +213,8 @@ footer{text-align:center;padding:20px;color:#ffb3b3;font-size:14px;padding-botto
 <div class="btns"><a class="btn whats" href="https://wa.me/201102357384?text=السلام%20عليكم%20مكتبة%20النجاح%20عايز%20اطلب%20طباعة" target="_blank">💬 واتساب</a><a class="btn call" href="tel:01102357384">📞 اتصل بينا</a></div>
 <footer>© 2026 مكتبة النجاح - أفوه | بإدارة Abdo ❤️</footer>
 <script>
+let userName = "بطل";
 let saidWelcome = false;
-// 🎹 موسيقى بيانو هادية من غير تحميل - بتتولد من الكود
 let musicCtx = null, musicTimer = null, musicOn = false;
 let pianoNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 523.25, 440.00, 392.00, 329.63];
 let noteIdx = 0;
@@ -214,17 +252,88 @@ function stopMusic(){
 }
 function toggleMusic(){ if(musicOn) stopMusic(); else startMusic(); }
 function enterSite(){
+  let inp = document.getElementById("enterName");
+  if(inp && inp.value.trim()){ userName = inp.value.trim(); }
   document.getElementById("enterScreen").style.display = "none";
+  document.getElementById("personalHello").innerText = "أهلا بيك يا " + userName + " ❤️ نورت مكتبتك";
+  document.getElementById("welcome3d").innerText = "👋 أهلا بيك يا " + userName + " ❤️";
+  document.querySelectorAll(".userNameSpan").forEach(e=>e.innerText = userName);
+  let qn = document.getElementById("qName"); if(qn) qn.value = userName;
   startMusic();
   let a = document.getElementById("welcomeAudio");
   if(a){ a.volume = 1; a.currentTime = 0; a.playbackRate = 1.05;
-    a.play().catch(()=>{ let u = new SpeechSynthesisUtterance("أَهْلًا بِيكُمْ فِي مَكْتَبَةِ النَّجَاح، نَوَّرْتُونَا"); u.lang = "ar-EG"; u.rate = 1.05; window.speechSynthesis.speak(u); });
+    a.play().catch(()=>{ let u = new SpeechSynthesisUtterance("أَهْلًا بِيكْ يَا "+userName+" فِي مَكْتَبَةِ النَّجَاح، نَوَّرْتُونَا"); u.lang = "ar-EG"; u.rate = 1.05; window.speechSynthesis.speak(u); });
   }
+  setTimeout(()=>{ openChat(); addChatMsg("bot", "أهلا بيك يا "+userName+" ❤️ انا عبدو، عايز تطبع ايه النهاردة؟ دوس على الزرار اللي تحت أو اكتب سؤالك"); }, 1500);
 }
 function sayWelcome(){
  if(saidWelcome) return; saidWelcome = true;
- if('speechSynthesis' in window){ let u = new SpeechSynthesisUtterance("أَهْلًا بِيكُمْ فِي مَكْتَبَةِ النَّجَاح، نَوَّرْتُونَا"); u.lang = "ar-EG"; u.rate = 1.05; u.pitch = 1; u.volume = 1; window.speechSynthesis.speak(u); }
+ if('speechSynthesis' in window){ let u = new SpeechSynthesisUtterance("أَهْلًا بِيكْ يَا "+userName+" فِي مَكْتَبَةِ النَّجَاح، نَوَّرْتُونَا"); u.lang = "ar-EG"; u.rate = 1.05; u.pitch = 1; u.volume = 1; window.speechSynthesis.speak(u); }
 }
+// 🤖 شات عبدو
+function toggleChat(){
+  let b = document.getElementById("chatBox");
+  if(b.style.display==="block"){ b.style.display="none"; } else { openChat(); }
+}
+function openChat(){
+  let b = document.getElementById("chatBox"); b.style.display="block";
+  if(document.getElementById("chatMsgs").children.length===0){
+    addChatMsg("bot", "أهلا بيك يا "+userName+" ❤️ انا عبدو، اسألني عن أي حاجة: سعر، عنوان، مواعيد، طباعة");
+  }
+}
+function addChatMsg(who, text){
+  let box = document.getElementById("chatMsgs");
+  let d = document.createElement("div"); d.className="msg "+who; d.innerText=text;
+  box.appendChild(d); box.scrollTop = box.scrollHeight;
+}
+function askChat(text){ openChat(); document.getElementById("chatInput").value=text; sendChat(); }
+function sendChat(){
+  let inp = document.getElementById("chatInput");
+  let q = inp.value.trim(); if(!q) return;
+  addChatMsg("user", q); inp.value="";
+  setTimeout(()=>{ addChatMsg("bot", getBotReply(q)); }, 600);
+}
+function getBotReply(q){
+  q = q.toLowerCase();
+  if(q.includes("فاتح")||q.includes("فاتحين")||q.includes("مواعيد")||q.includes("قافل")){
+    let h = new Date().getHours();
+    if(h>=8 && h<23) return "ايوه يا "+userName+" فاتحين دلوقتي 🟢 من 8 الصبح لـ 11 بالليل، تعالى اطبع على طول";
+    return "احنا قافلين دلوقتي 🔴 بس هنفتح 8 الصبح، ابعت طلبك واتساب وهجهزه لك";
+  }
+  if(q.includes("عنوان")||q.includes("فين")||q.includes("مكان")) return "عنوانا يا "+userName+" : قرية أفوه - مركز الواسطى - بني سويف، بجانب المدرسة الإعدادية مباشرة 📍";
+  if(q.includes("رقم")||q.includes("تليفون")||q.includes("موبايل")) return "رقمي يا "+userName+" : 01102357384 📞 كلمني واتساب أو اتصل";
+  if(q.includes("عربي") && q.includes("3ث")) return "عربي 3ث الامتحان يا "+userName+" : طولي 300 ج، عرضي 165 ج 💥 تحب أطلبه لك؟";
+  if(q.includes("انجليزي")||q.includes("انجليزى")) return "المعاصر انجليزي يا "+userName+" : 1ع 170 ج، 2ع 170 ج، 3ع 155 ج، دوس على القسم وهتلاقي كل الأسعار";
+  if(q.includes("بكام")||q.includes("سعر")||q.includes("طباعة")||q.includes("اطبع")){
+    if(q.includes("100")) return "100 ورقة يا "+userName+" هتكلفك حوالي 70-100 ج على حسب طولي ولا عرضي، ابعتلي الورق واتساب وأنا أحسبه لك بالظبط";
+    return "الطباعة عندنا رخيصة يا "+userName+" 💪 قولي اسم الكتاب والسنة، وأنا أقولك سعره بالظبط، أو انزل تحت وهتلاقي كل الأسعار";
+  }
+  if(q.includes("سلام")||q.includes("ازيك")||q.includes("عامل")) return "الحمدلله يا "+userName+" ❤️ انت عامل ايه؟ عايز تطبع ايه النهاردة؟";
+  if(q.includes("شكرا")||q.includes("تمام")) return "العفو يا "+userName+" ❤️ نورتنا، لو احتجت أي حاجة كلمني واتساب 01102357384";
+  if(q.includes("خصم")||q.includes("عرض")) return "عرض النهاردة يا "+userName+" : اطبع 3 مذكرات وخد الرابعة بنص السعر 🎁 قولي عايز ايه وأنا أحجزه لك";
+  return "فهمتك يا "+userName+" 😍 ابعتلي التفاصيل على واتساب 01102357384 وأنا هرد عليك على طول، أو دوس على زرار واتساب تحت";
+}
+// 🌙 عد تنازلي رمضان والعيد
+function updateCountdown(){
+  let now = new Date();
+  let ramadan = new Date("2027-02-07T00:00:00");
+  let eid = new Date("2027-03-09T00:00:00");
+  // لو رمضان خلص، نحسب رمضان اللي بعده
+  if(now > eid){ ramadan = new Date("2028-01-27T00:00:00"); eid = new Date("2028-02-26T00:00:00"); }
+  let target = now < ramadan ? ramadan : eid;
+  let title = now < ramadan ? "باقي على رمضان 🌙" : "باقي على العيد 🎉";
+  document.getElementById("ramadanTitle").innerText = title;
+  let diff = target - now;
+  let d = Math.floor(diff/86400000); let h = Math.floor(diff%86400000/3600000); let m = Math.floor(diff%3600000/60000); let s = Math.floor(diff%60000/1000);
+  document.getElementById("d1").innerText = d;
+  document.getElementById("h1").innerText = h;
+  document.getElementById("m1").innerText = m;
+  document.getElementById("s1").innerText = s;
+  let diffEid = eid - now;
+  let dEid = Math.floor(diffEid/86400000);
+  document.getElementById("eidCount").innerText = "وباقي على العيد: " + dEid + " يوم 🎉";
+}
+setInterval(updateCountdown, 1000); updateCountdown();
 document.addEventListener("click", sayWelcome);
 document.addEventListener("touchstart", sayWelcome);
 function playTick(){
@@ -243,7 +352,7 @@ let fakeOrders = ["✅ أحمد من أفوه لسه طالب طباعة مذك�
 let fakeIdx = 0;
 function showToast(){ let t = document.getElementById("toast"); t.innerText = fakeOrders[fakeIdx % fakeOrders.length]; fakeIdx++; t.style.display = "block"; setTimeout(()=>{ t.style.display="none"; }, 4000); }
 setTimeout(showToast, 5000); setInterval(showToast, 12000);
-function quickOrder(){ let name = document.getElementById("qName").value.trim(); let grade = document.getElementById("qGrade").value; let book = document.getElementById("qBook").value.trim(); if(!name || !book){ alert("اكتب اسمك واسم الكتاب يا بطل 😍"); return; } let msg = "السلام عليكم يا عبدو ❤️\nانا "+name+"\nالسنة: "+grade+"\nعايز اطبع: "+book+"\nمن موقع مكتبة النجاح"; window.open("https://wa.me/201102357384?text="+encodeURIComponent(msg), "_blank"); }
+function quickOrder(){ let name = document.getElementById("qName").value.trim() || userName; let grade = document.getElementById("qGrade").value; let book = document.getElementById("qBook").value.trim(); if(!book){ alert("اكتب اسم الكتاب يا "+userName+" 😍"); return; } let msg = "السلام عليكم يا عبدو ❤️\nانا "+name+"\nالسنة: "+grade+"\nعايز اطبع: "+book+"\nمن موقع مكتبة النجاح"; window.open("https://wa.me/201102357384?text="+encodeURIComponent(msg), "_blank"); }
 function addTilt(){
   document.querySelectorAll(".card").forEach(card=>{
     card.addEventListener("mousemove", e=>{
